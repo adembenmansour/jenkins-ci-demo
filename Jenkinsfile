@@ -23,6 +23,13 @@ pipeline {
             }
         }
 
+        stage('Code Quality') {
+            steps {
+                sh 'python3 -m pip install flake8'
+                sh 'python3 -m flake8 app.py test_app.py'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t jenkins-ci-demo .'
