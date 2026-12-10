@@ -22,6 +22,14 @@ pipeline {
                 sh 'python3 -m unittest -v test_app.py'
             }
         }
+
+        stage('Archive Results') {
+            steps {
+                sh 'echo "CI Pipeline completed successfully" > result.txt'
+                archiveArtifacts artifacts: 'result.txt',
+                                 fingerprint: true
+            }
+        }
     }
 
     post {
