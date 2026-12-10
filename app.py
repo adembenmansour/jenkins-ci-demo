@@ -25,7 +25,7 @@ def home():
     # Afficher une page HTML contenant les informations du projet
     return """
     <h1>Jenkins CI/CD Project</h1>
-    <h2>Application deployed successfully!</h2>
+    <h2>Application deployed successfullYYYYYYYYYy!</h2>
     <p>Python + Flask + Docker + Jenkins</p>
     <p>2 + 3 = 5</p>
     """
