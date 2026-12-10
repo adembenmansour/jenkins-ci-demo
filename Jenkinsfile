@@ -10,7 +10,7 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Build Python') {
             steps {
                 sh 'python3 --version'
                 sh 'python3 app.py'
@@ -20,6 +20,18 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'python3 -m unittest -v test_app.py'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t jenkins-ci-demo .'
+            }
+        }
+
+        stage('Run Docker Container') {
+            steps {
+                sh 'docker run --rm jenkins-ci-demo'
             }
         }
 
@@ -34,7 +46,7 @@ pipeline {
 
     post {
         success {
-            echo 'CI Pipeline termine avec succes !'
+            echo 'CI/CD Pipeline termine avec succes !'
         }
         failure {
             echo 'Le Pipeline a echoue.'
