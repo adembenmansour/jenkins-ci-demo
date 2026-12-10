@@ -43,15 +43,27 @@ pipeline {
             }
         }
 
-        stage('Run Docker Container') {
+        stage('Deploy Application') {
             steps {
-                sh 'docker run --rm jenkins-ci-demo'
+                sh '''
+                    docker rm -f jenkins-ci-demo || true
+
+                    docker run -d \
+                        --name jenkins-ci-demo \
+                        -p 5000:5000 \
+                        jenkins-ci-demo
+
+                    sleep 5
+
+                    python3 -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000/health').read().decode())"
+                '''
             }
         }
 
         stage('Archive Results') {
             steps {
                 sh 'echo "CI/CD Pipeline completed successfully" > result.txt'
+
                 archiveArtifacts artifacts: 'result.txt',
                                  fingerprint: true
             }
@@ -61,6 +73,7 @@ pipeline {
     post {
         success {
             echo 'CI/CD Pipeline termine avec succes !'
+            echo 'Application deployee sur le port 5000.'
         }
 
         failure {
