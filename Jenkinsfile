@@ -11,23 +11,28 @@ pipeline {
             }
         }
 
+        stage('Install Dependencies') {
+            steps {
+                sh 'python3 -m venv .venv'
+                sh '.venv/bin/pip install -r requirements.txt'
+                sh '.venv/bin/pip install flake8'
+            }
+        }
+
         stage('Build Python') {
             steps {
-                sh 'python3 --version'
-                sh 'python3 app.py'
+                sh '.venv/bin/python --version'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'python3 -m unittest -v test_app.py'
+                sh '.venv/bin/python -m unittest -v test_app.py'
             }
         }
 
         stage('Code Quality') {
             steps {
-                sh 'python3 -m venv .venv'
-                sh '.venv/bin/pip install flake8'
                 sh '.venv/bin/flake8 app.py test_app.py'
             }
         }
@@ -46,7 +51,7 @@ pipeline {
 
         stage('Archive Results') {
             steps {
-                sh 'echo "CI Pipeline completed successfully" > result.txt'
+                sh 'echo "CI/CD Pipeline completed successfully" > result.txt'
                 archiveArtifacts artifacts: 'result.txt',
                                  fingerprint: true
             }
