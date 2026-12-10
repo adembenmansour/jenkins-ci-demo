@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -25,8 +26,9 @@ pipeline {
 
         stage('Code Quality') {
             steps {
-                sh 'python3 -m pip install flake8'
-                sh 'python3 -m flake8 app.py test_app.py'
+                sh 'python3 -m venv .venv'
+                sh '.venv/bin/pip install flake8'
+                sh '.venv/bin/flake8 app.py test_app.py'
             }
         }
 
@@ -55,6 +57,7 @@ pipeline {
         success {
             echo 'CI/CD Pipeline termine avec succes !'
         }
+
         failure {
             echo 'Le Pipeline a echoue.'
         }
