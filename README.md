@@ -33,6 +33,20 @@ The Jenkins pipeline includes the following stages:
 6. **Build Docker Image:** Builds a Docker image for the application.
 7. **Deploy Application:** Deploys the Flask application and verifies its availability.
 
+## Pipeline Execution Screenshots
+
+### Jenkins CI/CD Pipeline
+
+All pipeline stages completed successfully, including testing, code quality checks, Docker image creation, and deployment.
+
+![Jenkins Pipeline](screenshots/jenkins-pipeline.png)
+
+### Application Health Check
+
+The deployed Flask application returns a successful health status.
+
+![Application Health](screenshots/application-health.png)
+
 ## Application Endpoints
 
 | Endpoint | Description |
