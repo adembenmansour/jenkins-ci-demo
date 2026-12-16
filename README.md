@@ -47,6 +47,7 @@ The deployed Flask application returns a successful health status.
 
 ![Application Health](screenshots/application-health.png)
 
+
 ## Application Endpoints
 
 | Endpoint | Description |
